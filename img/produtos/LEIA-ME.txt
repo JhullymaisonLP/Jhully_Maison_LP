@@ -1,0 +1,1 @@
+Coloque aqui as fotos dos produtos e preencha o campo img em js/script.js. Ex.: img:"img/produtos/buque-aurora.jpg"
