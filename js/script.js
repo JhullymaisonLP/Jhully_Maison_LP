@@ -15,3 +15,10 @@ const P=[
 ];
 document.getElementById("grid").innerHTML=P.map(x=>`<article class="card"><div class="ph">${x.img?`<img src="${x.img}" alt="${x.n}" loading="lazy">`:"Foto em breve"}</div><div class="b"><span class="tag">${x.c}</span><h3>${x.n}</h3><div class="d">${x.d}</div><div class="p">R$ ${x.p}</div><a class="ask" href="${wa("Olá! Tenho interesse no produto: "+x.n+" (R$ "+x.p+"). Pode me ajudar?")}" target="_blank" rel="noopener">Pedir no WhatsApp</a></div></article>`).join("");
 document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa("Olá! Vim pelo site da Jhully Maison e gostaria de fazer uma encomenda.");a.target="_blank";a.rel="noopener"});
+(()=>{const b=document.querySelectorAll(".depo .zoom");if(!b.length)return;
+const o=document.createElement("div");o.className="lightbox";o.hidden=true;o.innerHTML='<img alt=""><button type="button" aria-label="Fechar">&times;</button>';document.body.appendChild(o);
+const im=o.querySelector("img");
+const close=()=>{o.hidden=true;document.body.style.overflow=""};
+b.forEach(x=>x.addEventListener("click",()=>{im.src=x.dataset.full;im.alt=x.querySelector("img").alt;o.hidden=false;document.body.style.overflow="hidden"}));
+o.addEventListener("click",close);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});})();
